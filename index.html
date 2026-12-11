@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MetalInfo – Werkstoffe nachschlagen</title>
+<meta name="description" content="Werkstoff-Nachschlagewerk: Werkstoffnummer, AISI/SAE, UNS – offline, ohne Internetverbindung.">
+<meta name="theme-color" content="#37474F">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MetalInfo">
+<style>
+  :root{
+    --primary:#37474F; --primary-dark:#263238; --accent:#FF8F00;
+    --bg:#FAFAFA; --card:#FFFFFF; --text:#212121; --text-secondary:#616161;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--text);
+    display:flex; flex-direction:column; min-height:100vh;
+  }
+  header{
+    background:var(--primary); color:#fff;
+    padding:14px 16px; display:flex; align-items:center; gap:10px;
+    position:sticky; top:0; z-index:10;
+    box-shadow:0 1px 4px rgba(0,0,0,.25);
+  }
+  header h1{font-size:18px; margin:0; font-weight:600;}
+  header button.back{
+    background:none;border:none;color:#fff;font-size:20px;cursor:pointer;
+    padding:4px 8px; margin:-4px -4px -4px -8px; border-radius:6px;
+  }
+  header button.back:hover{background:rgba(255,255,255,.15);}
+
+  .search-wrap{padding:12px 16px;}
+  #searchInput{
+    width:100%; padding:12px 14px; font-size:16px;
+    border:1px solid #cfd8dc; border-radius:10px; background:#fff; color:var(--text);
+  }
+  #searchInput:focus{outline:2px solid var(--accent); border-color:var(--accent);}
+
+  main{flex:1; overflow-y:auto; padding-bottom:24px;}
+
+  .empty{text-align:center; color:var(--text-secondary); margin-top:40px; padding:0 20px;}
+
+  .list{display:flex; flex-direction:column; gap:10px; padding:0 14px;}
+  .item-card{
+    background:var(--card); border-radius:10px; padding:14px 16px;
+    box-shadow:0 1px 3px rgba(0,0,0,.12); cursor:pointer;
+  }
+  .item-card:active{background:#f0f0f0;}
+  .item-card .wn{font-size:17px; font-weight:700;}
+  .item-card .sub{font-size:13.5px; color:var(--text-secondary); margin-top:2px;}
+  .item-card .grp{font-size:12.5px; color:var(--accent); font-style:italic; margin-top:4px;}
+
+  /* Detail view */
+  #detailView{display:none;}
+  .detail-title{font-size:22px; font-weight:700; margin:16px 16px 0;}
+  .detail-group{font-size:14px; color:var(--accent); margin:2px 16px 14px;}
+  .section{
+    background:var(--card); border-radius:10px; padding:14px 16px;
+    margin:0 14px 12px; box-shadow:0 1px 2px rgba(0,0,0,.08);
+  }
+  .section h3{
+    margin:0 0 6px; font-size:12.5px; letter-spacing:.03em;
+    text-transform:uppercase; color:var(--primary); font-weight:700;
+  }
+  .section div.body{font-size:14px; line-height:1.5; white-space:pre-line;}
+  .disclaimer{font-size:11px; color:var(--text-secondary); font-style:italic; margin:16px 16px 8px;}
+
+  .install-hint{
+    margin:0 14px 10px; padding:10px 12px; background:#FFF3E0; border-radius:8px;
+    font-size:13px; color:#5d4037; display:none;
+  }
+</style>
+</head>
+<body>
+
+<header id="listHeader">
+  <h1>MetalInfo</h1>
+</header>
+<div class="search-wrap" id="searchWrap">
+  <input id="searchInput" type="text" inputmode="search" autocomplete="off"
+         placeholder="Suche: z. B. 1.4305, AlMgSi1, AISI 316L, UNS S31603 …">
+</div>
+<div class="install-hint" id="installHint"></div>
+
+<main>
+  <div id="listView">
+    <div class="empty" id="emptyView" style="display:none;">Kein Werkstoff gefunden.</div>
+    <div class="list" id="resultsList"></div>
+  </div>
+
+  <div id="detailView">
+    <header>
+      <button class="back" id="backBtn" aria-label="Zurück">←</button>
+      <h1 id="detailHeaderTitle">Details</h1>
+    </header>
+    <div class="detail-title" id="detailTitle"></div>
+    <div class="detail-group" id="detailGroup"></div>
+    <div id="detailSections"></div>
+    <div class="disclaimer">
+      Daten aus frei zugänglichen Quellen (Normen-Übersichten, Herstellerdatenblätter, öffentliche
+      Werkstofftabellen) zusammengestellt. Keine Gewähr auf Vollständigkeit/Richtigkeit – für
+      sicherheitsrelevante Anwendungen Originalnorm bzw. Werkszeugnis prüfen.
+    </div>
+  </div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var allMaterials = [];
+  var byId = {};
+
+  function normalize(s){
+    return (s || "").toString().toLowerCase().replace(/[\s.\-_/]/g, "");
+  }
+
+  function buildSearchIndex(m){
+    return normalize([m.werkstoffnummer, m.kurzname, m.aisiSae, m.uns, m.weitere, m.gruppe, m.normen]
+      .filter(Boolean).join(" "));
+  }
+
+  function loadData(){
+    return fetch("materials.json")
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        allMaterials = data.map(function(m, i){
+          m._id = m.werkstoffnummer || m.kurzname || m.aisiSae || m.uns || ("material_" + i);
+          m._search = buildSearchIndex(m);
+          byId[m._id] = m;
+          return m;
+        });
+        try { localStorage.setItem("metalinfo_materials_cache", JSON.stringify(data)); } catch(e){}
+        renderList("");
+      })
+      .catch(function(){
+        // Offline-Fallback: aus localStorage, falls vorher schon geladen
+        try {
+          var cached = localStorage.getItem("metalinfo_materials_cache");
+          if (cached) {
+            var data = JSON.parse(cached);
+            allMaterials = data.map(function(m, i){
+              m._id = m.werkstoffnummer || m.kurzname || m.aisiSae || m.uns || ("material_" + i);
+              m._search = buildSearchIndex(m);
+              byId[m._id] = m;
+              return m;
+            });
+            renderList("");
+            return;
+          }
+        } catch(e){}
+        document.getElementById("resultsList").innerHTML =
+          "<div class='empty'>Werkstoffdaten konnten nicht geladen werden. Bitte einmal mit Internetverbindung öffnen, danach funktioniert die App offline.</div>";
+      });
+  }
+
+  function escapeHtml(s){
+    return (s || "").replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  function renderList(rawQuery){
+    var q = normalize(rawQuery);
+    var results = !q ? allMaterials.slice() : allMaterials.filter(function(m){
+      return m._search.indexOf(q) !== -1;
+    });
+    results.sort(function(a,b){
+      return (a.werkstoffnummer||a.kurzname||"").localeCompare(b.werkstoffnummer||b.kurzname||"");
+    });
+
+    var list = document.getElementById("resultsList");
+    var empty = document.getElementById("emptyView");
+
+    if (results.length === 0){
+      list.innerHTML = "";
+      empty.style.display = "block";
+      return;
+    }
+    empty.style.display = "none";
+
+    list.innerHTML = results.map(function(m){
+      var subParts = [m.kurzname, m.aisiSae ? ("AISI " + m.aisiSae) : null, m.uns ? ("UNS " + m.uns) : null]
+        .filter(Boolean).map(escapeHtml).join(" · ");
+      return (
+        "<div class='item-card' data-id='" + escapeHtml(m._id) + "'>" +
+          "<div class='wn'>" + escapeHtml(m.werkstoffnummer || m.kurzname || m._id) + "</div>" +
+          (subParts ? "<div class='sub'>" + subParts + "</div>" : "") +
+          "<div class='grp'>" + escapeHtml(m.gruppe || "") + "</div>" +
+        "</div>"
+      );
+    }).join("");
+
+    Array.prototype.forEach.call(list.querySelectorAll(".item-card"), function(el){
+      el.addEventListener("click", function(){
+        openDetail(el.getAttribute("data-id"));
+      });
+    });
+  }
+
+  function section(title, body){
+    if (!body) return "";
+    return "<div class='section'><h3>" + escapeHtml(title) + "</h3><div class='body'>" +
+      escapeHtml(body) + "</div></div>";
+  }
+
+  function openDetail(id){
+    var m = byId[id];
+    if (!m) return;
+
+    document.getElementById("detailTitle").textContent = m.werkstoffnummer || m.kurzname || m._id;
+    document.getElementById("detailGroup").textContent = m.gruppe || "";
+    document.getElementById("detailHeaderTitle").textContent = m.werkstoffnummer || m.kurzname || "Details";
+
+    var bezeichnungen = [
+      m.werkstoffnummer ? ("Werkstoffnummer (EN/DIN): " + m.werkstoffnummer) : null,
+      m.kurzname ? ("Kurzname (EN): " + m.kurzname) : null,
+      m.aisiSae ? ("AISI/SAE: " + m.aisiSae) : null,
+      m.uns ? ("UNS: " + m.uns) : null,
+      m.weitere ? ("Weitere: " + m.weitere) : null,
+      m.normen ? ("Normen: " + m.normen) : null
+    ].filter(Boolean).join("\n");
+
+    document.getElementById("detailSections").innerHTML =
+      section("Bezeichnungen", bezeichnungen) +
+      section("Chemische Zusammensetzung", m.zusammensetzung) +
+      section("Mechanische Eigenschaften", m.mechanisch) +
+      section("Physikalische Eigenschaften", m.physikalisch) +
+      section("Verarbeitungshinweise", m.verarbeitung);
+
+    showDetail(true);
+    history.pushState({ detail: id }, "", "#" + encodeURIComponent(id));
+  }
+
+  function showDetail(show){
+    document.getElementById("listView").style.display = show ? "none" : "block";
+    document.getElementById("listHeader").style.display = show ? "none" : "flex";
+    document.getElementById("searchWrap").style.display = show ? "none" : "block";
+    document.getElementById("detailView").style.display = show ? "block" : "none";
+    window.scrollTo(0,0);
+  }
+
+  document.getElementById("backBtn").addEventListener("click", function(){
+    history.back();
+  });
+  window.addEventListener("popstate", function(e){
+    showDetail(!!(e.state && e.state.detail));
+  });
+
+  document.getElementById("searchInput").addEventListener("input", function(e){
+    renderList(e.target.value);
+  });
+
+  // Als App installierbar machen (Android/Desktop-Chrome: Install-Prompt; iOS: Hinweistext)
+  var deferredPrompt = null;
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+  var isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+  if (isIOS && !isStandalone) {
+    var hint = document.getElementById("installHint");
+    hint.style.display = "block";
+    hint.textContent = "Tipp: Über das Teilen-Symbol (□↑) unten → \"Zum Home-Bildschirm\" hinzufügen, um MetalInfo wie eine App zu nutzen.";
+  }
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("sw.js").catch(function(){});
+    });
+  }
+
+  loadData();
+})();
+</script>
+</body>
+</html>
