@@ -58,6 +58,7 @@
   .item-card .wn{font-size:17px; font-weight:700;}
   .item-card .sub{font-size:13.5px; color:var(--text-secondary); margin-top:2px;}
   .item-card .grp{font-size:12.5px; color:var(--accent); font-style:italic; margin-top:4px;}
+  .item-card mark.hl{background:#FFF176; color:inherit; padding:0 1px; border-radius:2px;}
 
   /* Detail view */
   #detailView{display:none;}
@@ -171,6 +172,30 @@
     });
   }
 
+  function escapeRegex(s){
+    return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  // Baut aus der Roheingabe eine Regex, die dieselben Trennzeichen wie
+  // normalize() ignoriert (Leerzeichen, Punkt, Bindestrich, Unterstrich,
+  // Schrägstrich) – so wird z. B. bei Suche nach "10038" trotzdem die
+  // Darstellung "1.0038" korrekt hervorgehoben.
+  function buildHighlightRegex(rawQuery){
+    var q = (rawQuery || "").trim();
+    if (!q) return null;
+    var chars = q.split("").filter(function(c){ return !/[\s.\-_/]/.test(c); });
+    if (!chars.length) return null;
+    var pattern = chars.map(escapeRegex).join("[\\s.\\-_/]*");
+    try { return new RegExp(pattern, "gi"); } catch (e) { return null; }
+  }
+
+  function highlight(s, re){
+    var escaped = escapeHtml(s || "");
+    if (!re) return escaped;
+    re.lastIndex = 0;
+    return escaped.replace(re, function(m){ return "<mark class='hl'>" + m + "</mark>"; });
+  }
+
   function renderList(rawQuery){
     var q = normalize(rawQuery);
     var results = !q ? allMaterials.slice() : allMaterials.filter(function(m){
@@ -190,14 +215,16 @@
     }
     empty.style.display = "none";
 
+    var hlRe = buildHighlightRegex(rawQuery);
+
     list.innerHTML = results.map(function(m){
       var subParts = [m.kurzname, m.aisiSae ? ("AISI " + m.aisiSae) : null, m.uns ? ("UNS " + m.uns) : null]
-        .filter(Boolean).map(escapeHtml).join(" · ");
+        .filter(Boolean).map(function(s){ return highlight(s, hlRe); }).join(" · ");
       return (
         "<div class='item-card' data-id='" + escapeHtml(m._id) + "'>" +
-          "<div class='wn'>" + escapeHtml(m.werkstoffnummer || m.kurzname || m._id) + "</div>" +
+          "<div class='wn'>" + highlight(m.werkstoffnummer || m.kurzname || m._id, hlRe) + "</div>" +
           (subParts ? "<div class='sub'>" + subParts + "</div>" : "") +
-          "<div class='grp'>" + escapeHtml(m.gruppe || "") + "</div>" +
+          "<div class='grp'>" + highlight(m.gruppe || "", hlRe) + "</div>" +
         "</div>"
       );
     }).join("");
