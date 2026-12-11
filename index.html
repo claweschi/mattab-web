@@ -125,8 +125,10 @@
   }
 
   function buildSearchIndex(m){
-    return normalize([m.werkstoffnummer, m.kurzname, m.aisiSae, m.uns, m.weitere, m.gruppe, m.normen]
-      .filter(Boolean).join(" "));
+    return normalize([
+      m.werkstoffnummer, m.kurzname, m.aisiSae, m.uns, m.weitere, m.gruppe, m.normen,
+      m.zusammensetzung, m.mechanisch, m.physikalisch, m.verarbeitung
+    ].filter(Boolean).join(" "));
   }
 
   function loadData(){
