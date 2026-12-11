@@ -1,5 +1,5 @@
 // Service Worker: legt beim ersten Besuch alle App-Dateien offline ab.
-const CACHE_NAME = "metalinfo-cache-v9";
+const CACHE_NAME = "metalinfo-cache-v10";
 const ASSETS = [
   "./",
   "./index.html",

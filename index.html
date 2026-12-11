@@ -58,7 +58,7 @@
   .item-card .wn{font-size:17px; font-weight:700;}
   .item-card .sub{font-size:13.5px; color:var(--text-secondary); margin-top:2px;}
   .item-card .grp{font-size:12.5px; color:var(--accent); font-style:italic; margin-top:4px;}
-  .item-card mark.hl{background:#FFF176; color:inherit; padding:0 1px; border-radius:2px;}
+  mark.hl{background:#FFF176; color:inherit; padding:0 1px; border-radius:2px;}
 
   /* Detail view */
   #detailView{display:none;}
@@ -236,19 +236,26 @@
     });
   }
 
-  function section(title, body){
+  function section(title, body, hlRe){
     if (!body) return "";
     return "<div class='section'><h3>" + escapeHtml(title) + "</h3><div class='body'>" +
-      escapeHtml(body) + "</div></div>";
+      highlight(body, hlRe) + "</div></div>";
   }
+
+  // Merkt sich die zuletzt im Suchfeld eingegebene Rohsuche, damit beim
+  // Öffnen eines Treffers derselbe Begriff im Dokument hervorgehoben
+  // werden kann.
+  var lastQuery = "";
 
   function openDetail(id){
     var m = byId[id];
     if (!m) return;
 
-    document.getElementById("detailTitle").textContent = m.werkstoffnummer || m.kurzname || m._id;
-    document.getElementById("detailGroup").textContent = m.gruppe || "";
-    document.getElementById("detailHeaderTitle").textContent = m.werkstoffnummer || m.kurzname || "Details";
+    var hlRe = buildHighlightRegex(lastQuery);
+
+    document.getElementById("detailTitle").innerHTML = highlight(m.werkstoffnummer || m.kurzname || m._id, hlRe);
+    document.getElementById("detailGroup").innerHTML = highlight(m.gruppe || "", hlRe);
+    document.getElementById("detailHeaderTitle").innerHTML = highlight(m.werkstoffnummer || m.kurzname || "Details", hlRe);
 
     var bezeichnungen = [
       m.werkstoffnummer ? ("Werkstoffnummer (EN/DIN): " + m.werkstoffnummer) : null,
@@ -260,11 +267,11 @@
     ].filter(Boolean).join("\n");
 
     document.getElementById("detailSections").innerHTML =
-      section("Bezeichnungen", bezeichnungen) +
-      section("Chemische Zusammensetzung", m.zusammensetzung) +
-      section("Mechanische Eigenschaften", m.mechanisch) +
-      section("Physikalische Eigenschaften", m.physikalisch) +
-      section("Verarbeitungshinweise", m.verarbeitung);
+      section("Bezeichnungen", bezeichnungen, hlRe) +
+      section("Chemische Zusammensetzung", m.zusammensetzung, hlRe) +
+      section("Mechanische Eigenschaften", m.mechanisch, hlRe) +
+      section("Physikalische Eigenschaften", m.physikalisch, hlRe) +
+      section("Verarbeitungshinweise", m.verarbeitung, hlRe);
 
     showDetail(true);
     history.pushState({ detail: id }, "", "#" + encodeURIComponent(id));
@@ -286,7 +293,8 @@
   });
 
   document.getElementById("searchInput").addEventListener("input", function(e){
-    renderList(e.target.value);
+    lastQuery = e.target.value;
+    renderList(lastQuery);
   });
 
   // Als App installierbar machen (Android/Desktop-Chrome: Install-Prompt; iOS: Hinweistext)
