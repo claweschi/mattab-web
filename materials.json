@@ -1323,7 +1323,7 @@
     "zusammensetzung": "Polyacetal-Homopolymer (–CH2O–)n",
     "mechanisch": "Zugfestigkeit ca. 65–70 MPa / Bruchdehnung ca. 25–40 % / E-Modul ca. 2700–3200 MPa",
     "physikalisch": "Dichte ca. 1,42–1,43 g/cm³ / Schmelzpunkt ca. 175 °C / Dauergebrauchstemp. bis ca. 100 °C",
-    "verarbeitung": "Sehr gute Gleit-/Reibeigenschaften, hohe Steifigkeit und Maßhaltigkeit, sehr gut zerspanbar und polierbar. Schwer klebbar, nicht heißwasserbeständig über ca. 60 °C. Typisch für Zahnräder, Gleitlager, Präzisionsteile."
+    "verarbeitung": "Sehr gute Gleit-/Reibeigenschaften, hohe Steifigkeit und Maßhaltigkeit, sehr gut zerspanbar und polierbar. Schwer klebbar, nicht heißwasserbeständig über ca. 60 °C. Typisch für Zahnräder, Gleitlager, Präzisionsteile. Spritzguss: Massetemperatur ca. 180–230 °C, Werkzeugtemperatur ca. 60–120 °C (optimal ca. 90 °C). Im FDM-3D-Druck unüblich (starke Schrumpfung/Verzug, schlechte Schichthaftung)."
   },
   {
     "werkstoffnummer": null,
@@ -1336,7 +1336,7 @@
     "zusammensetzung": "Polyacetal-Copolymer",
     "mechanisch": "Zugfestigkeit ca. 60–65 MPa / Bruchdehnung ca. 25–60 % / E-Modul ca. 2600–2900 MPa",
     "physikalisch": "Dichte ca. 1,40–1,41 g/cm³ / Schmelzpunkt ca. 165 °C / Dauergebrauchstemp. bis ca. 100 °C",
-    "verarbeitung": "Etwas geringere Festigkeit/Härte als POM-H, dafür bessere chemische Beständigkeit (v. a. gegen Laugen) und bessere Langzeit-Hitzestabilität. Gleiche Haupteinsatzgebiete wie POM-H."
+    "verarbeitung": "Etwas geringere Festigkeit/Härte als POM-H, dafür bessere chemische Beständigkeit (v. a. gegen Laugen) und bessere Langzeit-Hitzestabilität. Gleiche Haupteinsatzgebiete wie POM-H. Spritzguss: Massetemperatur ca. 190–230 °C, Werkzeugtemperatur ca. 60–120 °C (optimal ca. 90 °C). Im FDM-3D-Druck unüblich (starke Schrumpfung/Verzug)."
   },
   {
     "werkstoffnummer": null,
@@ -1349,7 +1349,7 @@
     "zusammensetzung": "Polyamid aus Caprolactam",
     "mechanisch": "Zugfestigkeit ca. 75–85 MPa (trocken) / Bruchdehnung ca. 20–50 % / E-Modul ca. 3000–3500 MPa (trocken)",
     "physikalisch": "Dichte ca. 1,13–1,15 g/cm³ / Schmelzpunkt ca. 220 °C / Dauergebrauchstemp. bis ca. 90–100 °C",
-    "verarbeitung": "Nimmt Feuchtigkeit auf (bis ca. 8–9 %), was Festigkeit senkt und Zähigkeit/Maße verändert – vor Präzisionsbearbeitung ggf. konditionieren. Gut zerspanbar, gute Gleiteigenschaften (oft ölmodifiziert als PA6G). Zahnräder, Gleitlager, Rollen."
+    "verarbeitung": "Nimmt Feuchtigkeit auf (bis ca. 8–9 %), was Festigkeit senkt und Zähigkeit/Maße verändert – vor Präzisionsbearbeitung ggf. konditionieren. Gut zerspanbar, gute Gleiteigenschaften (oft ölmodifiziert als PA6G). Zahnräder, Gleitlager, Rollen. Spritzguss: Massetemperatur ca. 230–280 °C, Werkzeugtemperatur ca. 60–100 °C. 3D-Druck (FDM, als PA6-Filament): Düsentemperatur ca. 250–280 °C (glasfaserverstärkt bis ca. 300 °C), Betttemperatur ca. 85–100 °C; Filament sehr hygroskopisch, vor Gebrauch unbedingt trocknen."
   },
   {
     "werkstoffnummer": null,
@@ -1362,7 +1362,7 @@
     "zusammensetzung": "Polyamid aus Hexamethylendiamin + Adipinsäure",
     "mechanisch": "Zugfestigkeit ca. 80–90 MPa (trocken) / Bruchdehnung ca. 20–60 % / E-Modul ca. 3000–3300 MPa (trocken)",
     "physikalisch": "Dichte ca. 1,13–1,14 g/cm³ / Schmelzpunkt ca. 255–260 °C / Dauergebrauchstemp. bis ca. 100 °C",
-    "verarbeitung": "Höhere Steifigkeit, Härte und Schmelztemperatur als PA6, dafür etwas spröder und höhere Feuchtigkeitsaufnahme (bis ca. 8,5 %). Sehr gute Verschleiß-/Gleiteigenschaften – Zahnräder, Lager, elektrische Steckverbinder."
+    "verarbeitung": "Höhere Steifigkeit, Härte und Schmelztemperatur als PA6, dafür etwas spröder und höhere Feuchtigkeitsaufnahme (bis ca. 8,5 %). Sehr gute Verschleiß-/Gleiteigenschaften – Zahnräder, Lager, elektrische Steckverbinder. Spritzguss: Massetemperatur ca. 270–320 °C, Werkzeugtemperatur ca. 60–100 °C. 3D-Druck (FDM) selten, wenn: Düsentemperatur ca. 260–290 °C, Betttemperatur ca. 90–100 °C; stark hygroskopisch, unbedingt trocknen."
   },
   {
     "werkstoffnummer": null,
@@ -1375,7 +1375,7 @@
     "zusammensetzung": "Polyamid aus Laurinlactam",
     "mechanisch": "Zugfestigkeit ca. 45–55 MPa / Bruchdehnung ca. 150–300 % / E-Modul ca. 1300–1500 MPa",
     "physikalisch": "Dichte ca. 1,01–1,02 g/cm³ / Schmelzpunkt ca. 175–180 °C / Dauergebrauchstemp. bis ca. 90 °C",
-    "verarbeitung": "Niedrigste Feuchtigkeitsaufnahme aller Standard-Polyamide (ca. 1,5 %) – hohe Maßhaltigkeit, sehr zäh/schlagfest auch bei Kälte. Kraftstoffleitungen, Kabelmäntel, Schläuche."
+    "verarbeitung": "Niedrigste Feuchtigkeitsaufnahme aller Standard-Polyamide (ca. 1,5 %) – hohe Maßhaltigkeit, sehr zäh/schlagfest auch bei Kälte. Kraftstoffleitungen, Kabelmäntel, Schläuche. Spritzguss: Massetemperatur ca. 200–250 °C, Werkzeugtemperatur ca. 40–80 °C. 3D-Druck (FDM): Düsentemperatur ca. 240–260 °C, Betttemperatur ca. 90–100 °C; geringste Wasseraufnahme der PA-Typen, dadurch im FDM-Druck weniger verzugsanfällig als PA6/PA66."
   },
   {
     "werkstoffnummer": null,
@@ -1388,7 +1388,7 @@
     "zusammensetzung": "Polyethylen, hohe Dichte/Kristallinität",
     "mechanisch": "Zugfestigkeit ca. 20–30 MPa / Bruchdehnung ca. 400–800 % / E-Modul ca. 800–1200 MPa",
     "physikalisch": "Dichte ca. 0,95–0,96 g/cm³ / Schmelzpunkt ca. 130 °C / Dauergebrauchstemp. bis ca. 80 °C",
-    "verarbeitung": "Sehr gute Chemikalienbeständigkeit, zäh, geringe Reibung, schweißbar (Heizelement-/Extrusionsschweißen). Rohrleitungen, Behälter, Schneidbretter, Verpackungen."
+    "verarbeitung": "Sehr gute Chemikalienbeständigkeit, zäh, geringe Reibung, schweißbar (Heizelement-/Extrusionsschweißen). Rohrleitungen, Behälter, Schneidbretter, Verpackungen. Spritzguss: Massetemperatur ca. 200–280 °C, Werkzeugtemperatur ca. 20–60 °C. Im FDM-3D-Druck selten und anspruchsvoll (sehr schlechte Betthaftung, starke Schrumpfung)."
   },
   {
     "werkstoffnummer": null,
@@ -1401,7 +1401,7 @@
     "zusammensetzung": "Polyethylen mit extrem hoher Molmasse (>3 Mio. g/mol)",
     "mechanisch": "Zugfestigkeit ca. 20–25 MPa / Bruchdehnung ca. 300–400 % / E-Modul ca. 700–900 MPa",
     "physikalisch": "Dichte ca. 0,93–0,94 g/cm³ / Dauergebrauchstemp. bis ca. 80–90 °C",
-    "verarbeitung": "Höchste Verschleiß-/Abriebfestigkeit und Schlagzähigkeit aller Thermoplaste, sehr niedrige Reibung – Förderschienen, Auskleidungen, Verschleißteile im Schüttgut-/Lebensmittelbereich. Nicht klebbar, schwer schweißbar."
+    "verarbeitung": "Höchste Verschleiß-/Abriebfestigkeit und Schlagzähigkeit aller Thermoplaste, sehr niedrige Reibung – Förderschienen, Auskleidungen, Verschleißteile im Schüttgut-/Lebensmittelbereich. Nicht klebbar, schwer schweißbar. Wegen extrem hoher Schmelzviskosität nicht im klassischen Spritzguss verarbeitbar – Formteile werden gesintert/gepresst oder aus Halbzeug (Platten/Stäbe) zerspant. Nicht für FDM-3D-Druck geeignet."
   },
   {
     "werkstoffnummer": null,
@@ -1414,7 +1414,7 @@
     "zusammensetzung": "Polypropylen, teilkristallin",
     "mechanisch": "Zugfestigkeit ca. 30–38 MPa / Bruchdehnung ca. 15–100 % / E-Modul ca. 1300–1800 MPa",
     "physikalisch": "Dichte ca. 0,90–0,91 g/cm³ / Schmelzpunkt ca. 160–165 °C / Dauergebrauchstemp. bis ca. 90–100 °C",
-    "verarbeitung": "Sehr gute Chemikalienbeständigkeit (v. a. Säuren/Laugen), geringe Dichte, gut schweißbar. Behälter-/Apparatebau, Laborbedarf, Lüftungs-/Abwassertechnik."
+    "verarbeitung": "Sehr gute Chemikalienbeständigkeit (v. a. Säuren/Laugen), geringe Dichte, gut schweißbar. Behälter-/Apparatebau, Laborbedarf, Lüftungs-/Abwassertechnik. Spritzguss: Massetemperatur ca. 220–260 °C, Werkzeugtemperatur ca. 20–60 °C. 3D-Druck (FDM) möglich, aber anspruchsvoll: Düsentemperatur ca. 210–250 °C, beheiztes Bett erforderlich (PP-Haftfolie/-Band empfohlen), starker Schwund/Verzug durch hohe Kristallinität."
   },
   {
     "werkstoffnummer": null,
@@ -1427,7 +1427,7 @@
     "zusammensetzung": "Polyvinylchlorid, unplastifiziert",
     "mechanisch": "Zugfestigkeit ca. 45–55 MPa / Bruchdehnung ca. 20–40 % / E-Modul ca. 2900–3300 MPa",
     "physikalisch": "Dichte ca. 1,38–1,40 g/cm³ / Dauergebrauchstemp. bis ca. 60 °C",
-    "verarbeitung": "Gut klebbar und schweißbar, selbstverlöschend, sehr gute Chemikalienbeständigkeit – Rohrleitungen, Apparate-/Behälterbau, Fensterprofile. Nicht UV-beständig ohne Stabilisierung, spröde bei Kälte."
+    "verarbeitung": "Gut klebbar und schweißbar, selbstverlöschend, sehr gute Chemikalienbeständigkeit – Rohrleitungen, Apparate-/Behälterbau, Fensterprofile. Nicht UV-beständig ohne Stabilisierung, spröde bei Kälte. Spritzguss: Massetemperatur ca. 180–210 °C (enges Verarbeitungsfenster, Zersetzungsgefahr oberhalb ca. 200–210 °C), Werkzeugtemperatur ca. 20–50 °C. Für FDM-3D-Druck nicht gebräuchlich."
   },
   {
     "werkstoffnummer": null,
@@ -1453,7 +1453,7 @@
     "zusammensetzung": "Polycarbonat (Bisphenol-A-Basis), amorph",
     "mechanisch": "Zugfestigkeit ca. 60–70 MPa / Bruchdehnung ca. 80–120 % / E-Modul ca. 2300–2400 MPa / Kerbschlagzähigkeit sehr hoch",
     "physikalisch": "Dichte ca. 1,20 g/cm³ / Dauergebrauchstemp. bis ca. 120–135 °C",
-    "verarbeitung": "Sehr hohe Schlagzähigkeit (auch bei Kälte) und Transparenz, gut UV-stabilisierbar. Lichtschächte, Schutzscheiben, Gehäuse. Mäßige Chemikalienbeständigkeit (empfindlich gegen Laugen, viele Lösemittel), spannungsrissempfindlich."
+    "verarbeitung": "Sehr hohe Schlagzähigkeit (auch bei Kälte) und Transparenz, gut UV-stabilisierbar. Lichtschächte, Schutzscheiben, Gehäuse. Mäßige Chemikalienbeständigkeit (empfindlich gegen Laugen, viele Lösemittel), spannungsrissempfindlich. Spritzguss: Massetemperatur ca. 280–320 °C, Werkzeugtemperatur ca. 80–120 °C. 3D-Druck (FDM): Düsentemperatur ca. 275–300 °C, Betttemperatur ca. 100–110 °C, beheizte Kammer und geschlossenes Druckgehäuse dringend empfohlen (starker Verzug); hygroskopisch, vor Druck trocknen."
   },
   {
     "werkstoffnummer": null,
@@ -1466,7 +1466,7 @@
     "zusammensetzung": "Terpolymer aus Acrylnitril, Butadien, Styrol, amorph",
     "mechanisch": "Zugfestigkeit ca. 40–45 MPa / Bruchdehnung ca. 10–30 % / E-Modul ca. 2000–2300 MPa",
     "physikalisch": "Dichte ca. 1,04–1,07 g/cm³ / Dauergebrauchstemp. bis ca. 80–90 °C",
-    "verarbeitung": "Gute Zähigkeit-Steifigkeit-Balance, gut galvanisierbar und klebbar, leicht zu spritzgießen. Gehäuse, Verkleidungen, Modellbau. Mäßige UV-/Chemikalienbeständigkeit."
+    "verarbeitung": "Gute Zähigkeit-Steifigkeit-Balance, gut galvanisierbar und klebbar, leicht zu spritzgießen. Gehäuse, Verkleidungen, Modellbau. Mäßige UV-/Chemikalienbeständigkeit. Spritzguss: Massetemperatur ca. 200–270 °C, Werkzeugtemperatur ca. 40–80 °C. 3D-Druck (FDM) – eines der Standard-Filamente: Düsentemperatur ca. 210–250 °C, Betttemperatur ca. 80–110 °C, beheizte Druckkammer stark empfohlen (Verzug/Delamination bei Zugluft)."
   },
   {
     "werkstoffnummer": null,
@@ -1479,7 +1479,7 @@
     "zusammensetzung": "Polymethylmethacrylat, amorph",
     "mechanisch": "Zugfestigkeit ca. 70–80 MPa / Bruchdehnung ca. 3–6 % / E-Modul ca. 3200–3600 MPa",
     "physikalisch": "Dichte ca. 1,18–1,19 g/cm³ / Dauergebrauchstemp. bis ca. 70–90 °C",
-    "verarbeitung": "Hochtransparent (Lichttransmission ca. 92 %), sehr gute UV-/Witterungsbeständigkeit, kratzempfindlicher als PC aber spannungsrissunempfindlicher. Sichtscheiben, Leuchten, Displays. Spröde, geringe Schlagzähigkeit."
+    "verarbeitung": "Hochtransparent (Lichttransmission ca. 92 %), sehr gute UV-/Witterungsbeständigkeit, kratzempfindlicher als PC aber spannungsrissunempfindlicher. Sichtscheiben, Leuchten, Displays. Spröde, geringe Schlagzähigkeit. Spritzguss: Massetemperatur ca. 180–260 °C, Werkzeugtemperatur ca. 40–80 °C. Im FDM-3D-Druck unüblich (Standard-PMMA wenig schmelzklebefähig); gegossenes PMMA (Plexiglas) wird meist nur mechanisch bearbeitet."
   },
   {
     "werkstoffnummer": null,
@@ -1492,7 +1492,7 @@
     "zusammensetzung": "Gesättigter Polyester, teilkristallin",
     "mechanisch": "Zugfestigkeit ca. 55–60 MPa / Bruchdehnung ca. 20–50 % / E-Modul ca. 2500–2700 MPa",
     "physikalisch": "Dichte ca. 1,30–1,31 g/cm³ / Schmelzpunkt ca. 225 °C / Dauergebrauchstemp. bis ca. 120 °C",
-    "verarbeitung": "Sehr gute elektrische Isolationseigenschaften, geringe Feuchtigkeitsaufnahme, hohe Maßhaltigkeit. Steckverbinder, Gehäuse in der Elektrotechnik, Automobil-Kleinteile."
+    "verarbeitung": "Sehr gute elektrische Isolationseigenschaften, geringe Feuchtigkeitsaufnahme, hohe Maßhaltigkeit. Steckverbinder, Gehäuse in der Elektrotechnik, Automobil-Kleinteile. Spritzguss: Massetemperatur ca. 240–270 °C, Werkzeugtemperatur ca. 40–80 °C. Im FDM-3D-Druck wenig verbreitet (hohe Schwindung/Verzug), es gibt jedoch spezielle PBT-Filamente (Düse ca. 230–260 °C, Bett ca. 70–90 °C)."
   },
   {
     "werkstoffnummer": null,
@@ -1505,7 +1505,7 @@
     "zusammensetzung": "Polyaryletherketon, teilkristalliner Hochleistungskunststoff",
     "mechanisch": "Zugfestigkeit ca. 90–100 MPa / Bruchdehnung ca. 25–60 % / E-Modul ca. 3600–4000 MPa",
     "physikalisch": "Dichte ca. 1,30–1,32 g/cm³ / Schmelzpunkt ca. 335 °C / Dauergebrauchstemp. bis ca. 250–260 °C",
-    "verarbeitung": "Höchste mechanische/thermische Belastbarkeit unter den Thermoplasten, sehr gute Chemikalienbeständigkeit, sterilisierbar, gut zerspanbar. Luft-/Raumfahrt, Medizintechnik (Implantate), Halbleiterindustrie. Hoher Materialpreis."
+    "verarbeitung": "Höchste mechanische/thermische Belastbarkeit unter den Thermoplasten, sehr gute Chemikalienbeständigkeit, sterilisierbar, gut zerspanbar. Luft-/Raumfahrt, Medizintechnik (Implantate), Halbleiterindustrie. Hoher Materialpreis. Spritzguss: Massetemperatur ca. 360–400 °C, Werkzeugtemperatur ca. 150–200 °C (für hohe Kristallinität/Maßhaltigkeit). 3D-Druck (FDM, Hochtemperatur-Drucker erforderlich): Düsentemperatur ca. 370–400 °C (CF-verstärkt bis ca. 440 °C), Betttemperatur ca. 120–150 °C, beheizte Druckkammer (≥90 °C) zwingend erforderlich, extrem hygroskopisch – vor Druck trocknen."
   },
   {
     "werkstoffnummer": null,
@@ -1518,7 +1518,85 @@
     "zusammensetzung": "Polyphenylensulfid, teilkristalliner Hochleistungskunststoff",
     "mechanisch": "Zugfestigkeit ca. 65–85 MPa / Bruchdehnung ca. 1–4 % / E-Modul ca. 3800–4200 MPa",
     "physikalisch": "Dichte ca. 1,35 g/cm³ / Schmelzpunkt ca. 280–285 °C / Dauergebrauchstemp. bis ca. 220 °C",
-    "verarbeitung": "Sehr gute Chemikalien- und Hydrolysebeständigkeit, von Natur aus schwer entflammbar, hohe Maßhaltigkeit. Pumpengehäuse, Ventile, elektrische Isolierteile in aggressiven Medien. Spröder als PEEK."
+    "verarbeitung": "Sehr gute Chemikalien- und Hydrolysebeständigkeit, von Natur aus schwer entflammbar, hohe Maßhaltigkeit. Pumpengehäuse, Ventile, elektrische Isolierteile in aggressiven Medien. Spröder als PEEK. Spritzguss: Massetemperatur ca. 310–340 °C, Werkzeugtemperatur ca. 120–150 °C. Im FDM-3D-Druck selten, wenn: Düsentemperatur ca. 320–350 °C, beheizte Kammer erforderlich."
+  },
+  {
+    "werkstoffnummer": null,
+    "kurzname": "PLA",
+    "aisiSae": null,
+    "uns": null,
+    "weitere": "Polymilchsäure, biobasierter Polyester, Standard-3D-Druck-Filament",
+    "normen": "ISO 1043, EN 13432 (kompostierbar)",
+    "gruppe": "Kunststoff – Polymilchsäure (PLA)",
+    "zusammensetzung": "Aliphatischer Polyester aus Milchsäure (meist aus Mais-/Zuckerrohrstärke), teilkristallin",
+    "mechanisch": "Zugfestigkeit ca. 50–65 MPa / Bruchdehnung ca. 3–8 % / E-Modul ca. 3000–3600 MPa – steifer, aber spröder als ABS",
+    "physikalisch": "Dichte ca. 1,24 g/cm³ / Schmelzbereich ca. 150–175 °C / Erweichung (Glasübergang) bereits ab ca. 55–60 °C – nicht für warme Umgebungen geeignet",
+    "verarbeitung": "Das mit Abstand am einfachsten zu druckende FDM-Filament: geringer Verzug, kaum Geruch, kein beheiztes Bett zwingend nötig. 3D-Druck (FDM): Düsentemperatur ca. 190–220 °C, Betttemperatur ca. 50–60 °C (auch unbeheizt möglich), kein Gehäuse nötig. Spritzguss nur eingeschränkt gebräuchlich (hauptsächlich Verpackungen/Einwegartikel): Massetemperatur ca. 170–200 °C, Werkzeugtemperatur ca. 20–40 °C. Geringe Wärmeformbeständigkeit – nicht für technische Dauerbelastung oder Hitzeeinwirkung (z. B. Auto in der Sonne) geeignet."
+  },
+  {
+    "werkstoffnummer": null,
+    "kurzname": "PETG",
+    "aisiSae": null,
+    "uns": null,
+    "weitere": "Glykolmodifiziertes PET, Standard-3D-Druck-Filament zwischen PLA und ABS",
+    "normen": "ISO 1043",
+    "gruppe": "Kunststoff – Polyester (PETG)",
+    "zusammensetzung": "Glykolmodifiziertes Polyethylenterephthalat (Copolyester), amorph",
+    "mechanisch": "Zugfestigkeit ca. 50–55 MPa / Bruchdehnung ca. 20–120 % / E-Modul ca. 1900–2200 MPa – zäher als PLA, aber maßstabiler als ABS",
+    "physikalisch": "Dichte ca. 1,27 g/cm³ / Schmelzbereich ca. 230–250 °C / Dauergebrauchstemp. bis ca. 70 °C",
+    "verarbeitung": "Kombiniert einfache Verarbeitbarkeit (ähnlich PLA) mit höherer Zähigkeit/Außeneinsatzfähigkeit (ähnlich ABS), neigt aber zum Fadenziehen und zu starker Betthaftung. 3D-Druck (FDM): Düsentemperatur ca. 230–250 °C, Betttemperatur ca. 70–90 °C, kein Gehäuse zwingend nötig. Spritzguss (als PET/PETG-Spritzgusstype): Massetemperatur ca. 260–280 °C, Werkzeugtemperatur ca. 10–60 °C."
+  },
+  {
+    "werkstoffnummer": null,
+    "kurzname": "TPU 95A",
+    "aisiSae": null,
+    "uns": null,
+    "weitere": "Thermoplastisches Polyurethan, flexibles Filament (Shore-Härte 95A)",
+    "normen": "ISO 1043, Härte nach ISO 7619-1",
+    "gruppe": "Kunststoff – Thermoplastisches Polyurethan (TPU)",
+    "zusammensetzung": "Thermoplastisches Polyurethan-Elastomer (Ester- oder Ether-Typ)",
+    "mechanisch": "Zugfestigkeit ca. 30–50 MPa / Bruchdehnung ca. 350–550 % / Shore-Härte ca. 95A – gummiartig flexibel, aber formstabiler als weichere TPU-Typen (85A/90A)",
+    "physikalisch": "Dichte ca. 1,12–1,21 g/cm³",
+    "verarbeitung": "Flexibles Filament für Dichtungen, Schutzhüllen, Dämpfungselemente. 3D-Druck (FDM): Düsentemperatur ca. 210–250 °C, Betttemperatur ca. 30–60 °C; langsame Druckgeschwindigkeit und möglichst Direktantrieb (Direct Drive) statt Bowden-Extruder empfohlen, da das weiche Filament sonst knickt. Hygroskopisch – vor Druck trocknen, sonst Fadenbildung. Spritzguss (TPU allgemein, materialabhängig): Massetemperatur ca. 190–220 °C, Werkzeugtemperatur ca. 20–40 °C."
+  },
+  {
+    "werkstoffnummer": null,
+    "kurzname": "ASA",
+    "aisiSae": null,
+    "uns": null,
+    "weitere": "Acrylnitril-Styrol-Acrylat, UV-/witterungsbeständiger ABS-Nachfolger",
+    "normen": "ISO 1043",
+    "gruppe": "Kunststoff – ASA",
+    "zusammensetzung": "Terpolymer aus Acrylnitril, Styrol und einem Acrylatkautschuk (statt Butadien wie bei ABS), amorph",
+    "mechanisch": "Zugfestigkeit ca. 40–45 MPa / Bruchdehnung ca. 15–30 % / E-Modul ca. 2000–2300 MPa – ähnlich ABS",
+    "physikalisch": "Dichte ca. 1,05–1,07 g/cm³ / Dauergebrauchstemp. bis ca. 90–100 °C",
+    "verarbeitung": "Gilt als Nachfolger von ABS für den Außeneinsatz: deutlich UV-/witterungsbeständiger, weniger Verzug und geringere Geruchsentwicklung beim Drucken. 3D-Druck (FDM): Düsentemperatur ca. 240–270 °C, Betttemperatur ca. 80–110 °C, beheiztes Druckgehäuse dringend empfohlen (Verzug/Delamination). Spritzguss: Massetemperatur ca. 220–260 °C, Werkzeugtemperatur ca. 50–90 °C. Gehäuse, Außenanwendungen, Automobilteile, Gartenmöbel."
+  },
+  {
+    "werkstoffnummer": null,
+    "kurzname": "HIPS",
+    "aisiSae": null,
+    "uns": null,
+    "weitere": "High-Impact Polystyrol, auch als lösliches Stütz-/Supportmaterial verwendet",
+    "normen": "ISO 1043",
+    "gruppe": "Kunststoff – Polystyrol (HIPS)",
+    "zusammensetzung": "Polystyrol mit eingemischtem Polybutadien-Kautschuk (schlagzäh modifiziert), amorph",
+    "mechanisch": "Zugfestigkeit ca. 20–35 MPa / Bruchdehnung ca. 15–40 % / E-Modul ca. 1800–2200 MPa – leichter und schlagzäher als Standard-PS",
+    "physikalisch": "Dichte ca. 1,03–1,06 g/cm³ / Dauergebrauchstemp. bis ca. 80 °C",
+    "verarbeitung": "Ähnliche Druckparameter wie ABS, aber geringerer Schwund/Verzug und leichter. In Limonen (d-Limonen) löslich – wird deshalb häufig als entfernbares Stützmaterial für komplexe Drucke (v. a. mit ABS) eingesetzt, kann aber auch als eigenständiges Bauteilmaterial gedruckt werden. 3D-Druck (FDM): Düsentemperatur ca. 220–250 °C, Betttemperatur ca. 90–110 °C, beheiztes Gehäuse empfohlen. Spritzguss: Massetemperatur ca. 180–280 °C (je nach Type/Compound), Werkzeugtemperatur ca. 30–70 °C."
+  },
+  {
+    "werkstoffnummer": null,
+    "kurzname": "PVA",
+    "aisiSae": null,
+    "uns": null,
+    "weitere": "Polyvinylalkohol, wasserlösliches Stützmaterial für den FDM-3D-Druck",
+    "normen": "ISO 1043",
+    "gruppe": "Kunststoff – Stützmaterial (PVA)",
+    "zusammensetzung": "Polyvinylalkohol (durch Hydrolyse von Polyvinylacetat), wasserlöslich je nach Hydrolysegrad (ca. 70–100 Mol-%)",
+    "mechanisch": "Zugfestigkeit ca. 20–25 MPa / recht spröde, nicht für belastete Bauteile gedacht",
+    "physikalisch": "Dichte ca. 1,19–1,23 g/cm³ / Erweichung ab ca. 180–200 °C (Zersetzung/Verkohlung bei zu hoher Temperatur)",
+    "verarbeitung": "Dient praktisch ausschließlich als lösliches Stützmaterial (Supportmaterial) für komplexe Mehrmaterial-FDM-Drucke, v. a. in Kombination mit PLA. Nach dem Druck wird das Bauteil einfach in Wasser gelegt – die Stützstrukturen lösen sich vollständig auf. 3D-Druck (FDM): Düsentemperatur ca. 185–205 °C, Betttemperatur wie Trägermaterial (meist PLA, ca. 50–60 °C), kein Gehäuse nötig. Sehr hygroskopisch – luftdicht mit Trockenmittel lagern, sonst Blasenbildung/Fadenziehen beim Druck. Nicht spritzgussrelevant."
   },
   {
     "werkstoffnummer": "1.1191",
